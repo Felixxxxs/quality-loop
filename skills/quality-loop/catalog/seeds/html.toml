@@ -1,0 +1,67 @@
+# Seed checks for the `html` adapter.
+[meta]
+adapter = "html"
+language = "de"
+files = ["**/*.html", "**/*.htm"]
+
+[[check]]
+id = "H0"
+type = "html"
+scope = "whole"
+required = true
+rules = ["one_h1", "title", "meta_description", "lang", "viewport", "img_alt", "links_resolve", "no_empty_href", "css_vars_defined", "css_selectors_hit", "font_face", "no_third_party"]
+allow_hosts = []
+note = "structural checks that need no browser; a page can look fine in markup and be broken in CSS"
+
+[[check]]
+id = "H1"
+type = "render"
+scope = "whole"
+required = false
+viewports = [390, 1440]
+note = "needs render.mjs output; without it the check is not_measured and the scoreboard says 'layout not rendered, not checked'; set required = true in Block F when rendering is available"
+
+[[check]]
+id = "C1"
+type = "placeholders"
+scope = "whole"
+required = true
+
+[[check]]
+id = "C2"
+type = "banned"
+scope = "whole"
+required = true
+patterns = ["—", "magic", "hustle", "disruptive"]
+
+[[check]]
+id = "C3"
+type = "claims"
+scope = "whole"
+required = true
+kinds = ["money", "percent", "law", "cert"]
+
+[[check]]
+id = "C4"
+type = "required"
+scope = "whole"
+required = true
+patterns = ["(?i)(demo|termin|gespräch|kontakt|contact|start|pilot|kaufen|buy|subscribe|abonnieren)"]
+min_count = 1
+visible_only = true
+note = "a CTA exists in the visible text (meta, href and alt do not count)"
+
+[[check]]
+id = "C5"
+type = "slop"
+scope = "whole"
+required = false
+max_per_100_words = 1.0
+
+[[check]]
+id = "C8"
+type = "banned"
+scope = "whole"
+required = false
+patterns = ["(?i)jederzeit kündbar", "(?i)cancel (?:any ?time|anytime)", "(?i)\\bgarantiert\\b", "(?i)\\bguaranteed\\b", "(?i)risikofrei", "(?i)\\bno risk\\b", "(?i)kostenlos testen", "(?i)free trial"]
+note = "conditions and promises models like to invent; the gatekeeper confirms each hit against the ground truth (warn only)"

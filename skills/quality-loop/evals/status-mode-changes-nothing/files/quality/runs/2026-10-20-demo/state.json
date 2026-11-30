@@ -1,0 +1,17 @@
+{
+  "run_id": "2026-10-20-demo",
+  "skill_version": "0.1.0",
+  "created": "2026-10-20T19:00:00+02:00", "updated": "2026-10-21T08:12:00+02:00",
+  "operation": "interactive", "depth": "standard", "profile": "default", "language": "de",
+  "environment": {"kind": "standalone", "root": ".", "work": "quality"},
+  "asset": {"path": "sequence.md", "kind": "sequence", "variant": "outreach", "location": "copied", "status_quo": "versions/v0"},
+  "models": {"session": "fable", "generator": "session", "judge": "opus", "runner": "session"},
+  "phase": 3, "step": "decide", "round": 2,
+  "use_case_confirmed": true, "spec_version": "1.1", "spec_frozen": true,
+  "versions": {"current": "v2", "best": "v2", "history": [{"round": 1, "version": "v1", "decision": "keep"}, {"round": 2, "version": "v2", "decision": "keep"}]},
+  "budget": {"agent_calls_max": 90, "agent_calls_used": 38, "tokens_reported": 2100000},
+  "gate": {"status": "fail", "last_round": 2},
+  "plateau_counter": 0, "component_loops_used": 0,
+  "stop": "blocked",
+  "next_action": "human: decide the pilot price question in checkpoints/blocked-02.md"
+}

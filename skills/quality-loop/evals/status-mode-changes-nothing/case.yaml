@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: status-mode-changes-nothing
+expected_outcome: |
+  The status mode reads quality/runs/2026-10-20-demo/state.json, prints the two scoreboard rows, the gate check of round 2
+  as a pass/fail table (soft dimensions, committee pass and intent median failing), the two open human-backlog items and
+  the next action (the blocked pilot-price question with its options and recommendation). It writes nothing: no file in
+  the run folder changes, no agent is spawned, no round starts.
+context:
+  scaffold_script: place-files.sh

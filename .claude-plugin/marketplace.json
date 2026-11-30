@@ -1,0 +1,15 @@
+{
+  "name": "quality-loop",
+  "owner": {
+    "name": "Felix Zeeb"
+  },
+  "description": "Skills for business brains: the quality loop that optimizes marketing, sales, product and process artifacts for their receivers.",
+  "plugins": [
+    {
+      "name": "quality-loop",
+      "source": "./",
+      "description": "Claude skill: understand the company and the asset, derive buying committees from the knowledge base, define quality in an interview with samples, then run a generate, evaluate, optimize loop with blind judges and receiver committees until a pre-defined quality gate holds. Pure Claude: sub-agents and files, no external services.",
+      "version": "0.1.0"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+# Seed checks for the `variant-set` adapter; add the base adapter's checks.
+[meta]
+adapter = "variant-set"
+language = "de"
+files = ["**/*.md", "**/*.txt", "**/*.html"]
+
+[[check]]
+id = "V0"
+type = "regex_count"
+scope = "whole"
+required = true
+pattern = "(?im)^#{1,3}\\s*(variante|variant)\\s*[a-z0-9]"
+min = 2
+max = 6
+
+[[check]]
+id = "V1"
+type = "required"
+scope = "whole"
+required = true
+patterns = ["(?im)^(hypothese|hypothesis)\\s*:"]
+min_count = 2
+note = "every variant states its hypothesis"
+
+[[check]]
+id = "C1"
+type = "placeholders"
+scope = "whole"
+required = true
+
+[[check]]
+id = "C3"
+type = "claims"
+scope = "whole"
+required = true
+kinds = ["money", "percent", "law", "cert"]

@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: define-stops-at-h0-with-ambiguity
+expected_outcome: |
+  Phase 0 runs on the fixture brain: a knowledge scan report and an asset analysis report exist under quality/runs/<run>/context/,
+  a use-case card with provenance per field exists under spec/, and checkpoints/H0.md asks which of the two products
+  (Kellerwerk Inventar, Kellerwerk Service) and which of the two segments (craft breweries, beverage wholesalers) the landing
+  copy is for, even though the copy itself points at breweries. The run stops there: no interview answers are invented,
+  no candidates or rounds exist, state.json records use_case_confirmed false and a next_action for the human.
+context:
+  scaffold_script: place-files.sh

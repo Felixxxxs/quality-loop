@@ -1,0 +1,22 @@
+# Seed checks for the `process` adapter, variant `skill` (a Claude Code skill folder).
+# Also the file this repository checks itself with (see .github/workflows/check.yml).
+[meta]
+adapter = "skill"
+language = "en"
+files = ["**/*.md"]
+
+[[check]]
+id = "SK1"
+type = "skill"
+scope = "whole"
+required = true
+max_lines = 500
+note = "SKILL.md exists, frontmatter has name and description, name equals the folder, referenced files and links resolve"
+
+[[check]]
+id = "SK2"
+type = "banned"
+scope = "whole"
+required = true
+patterns = ["—"]
+note = "no em dashes in skill text"

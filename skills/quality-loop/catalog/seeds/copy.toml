@@ -1,0 +1,76 @@
+# Seed checks for the `copy` adapter. Copy into spec/checks.toml and adapt in Block D.
+[meta]
+adapter = "copy"
+language = "de"
+files = ["**/*.md", "**/*.txt"]
+
+[[check]]
+id = "C1"
+type = "placeholders"
+scope = "whole"
+required = true
+
+[[check]]
+id = "C2"
+type = "banned"
+scope = "whole"
+required = true
+patterns = ["—", "magic", "hustle", "disruptive"]
+note = "brand banned list and the em dash; extend from brand_guidelines.md"
+
+[[check]]
+id = "C3"
+type = "claims"
+scope = "whole"
+required = true
+kinds = ["money", "percent", "law", "cert"]
+
+[[check]]
+id = "C4"
+type = "required"
+scope = "whole"
+required = true
+patterns = ["(?i)(termin|gespräch|demo|antworten|reply|book|call|start|anmelden|sign up|jetzt)"]
+min_count = 1
+note = "at least one CTA phrase"
+
+[[check]]
+id = "C5"
+type = "regex_count"
+scope = "whole"
+required = false
+pattern = "(?i)(jetzt buchen|book now|book a demo|demo buchen|jetzt starten|get started)"
+min = 0
+max = 2
+note = "no CTA stacking"
+
+[[check]]
+id = "C6"
+type = "slop"
+scope = "whole"
+required = false
+max_per_100_words = 1.0
+
+[[check]]
+id = "C7"
+type = "word_count"
+scope = "whole"
+required = false
+min = 40
+max = 800
+
+[[check]]
+id = "R1"
+type = "readability"
+scope = "whole"
+required = false
+min = 0
+max = 12
+
+[[check]]
+id = "C8"
+type = "banned"
+scope = "whole"
+required = false
+patterns = ["(?i)jederzeit kündbar", "(?i)cancel (?:any ?time|anytime)", "(?i)\\bgarantiert\\b", "(?i)\\bguaranteed\\b", "(?i)risikofrei", "(?i)\\bno risk\\b", "(?i)kostenlos testen", "(?i)free trial"]
+note = "conditions and promises models like to invent; the gatekeeper confirms each hit against the ground truth (warn only)"

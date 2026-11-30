@@ -1,0 +1,66 @@
+# Deterministic checks for scripts/checks.py (TOML, standard library only).
+# Seeded from catalog/adapters/<kind>.md (section hard_checks) and Block D; required = true means the check is part of the gate,
+# required = false means it only warns. Every check carries an id that checks.json, the ledger and the Tier-2 cards refer to.
+# Types and their parameters are documented in catalog/hard-checks.md.
+
+[meta]
+adapter = ""            # copy | sequence | html | concept | ux-flow | process | variant-set | generic | skill
+language = "de"         # for readability and slop lists: de | en | fr | it
+files = ["**/*.md", "**/*.html", "**/*.txt"]   # which files of the target are checked
+
+[components]            # optional; mirrors components.md. A component is the text between start and (optional) end, or a file.
+# K1 = { start = "^## Hero", end = "^## " }
+# K2 = { file = "touch-2.md" }
+
+[[check]]
+id = "C1"
+type = "placeholders"
+scope = "whole"
+required = true
+
+[[check]]
+id = "C2"
+type = "banned"
+scope = "whole"
+required = true
+patterns = ["magic", "hustle", "disruptive", "—"]   # case-insensitive regex; from the brand guidelines
+
+[[check]]
+id = "C3"
+type = "claims"
+scope = "whole"
+required = true
+kinds = ["money", "percent", "law", "cert"]        # money | percent | number | law | cert | year
+# allow = ["24/7"]                                   # extra tokens that are fine without a ground-truth hit
+
+[[check]]
+id = "C4"
+type = "required"
+scope = "whole"
+required = true
+patterns = ["(?i)(demo|gespräch|termin|jetzt starten|book|get started)"]   # at least one CTA phrase
+min_count = 1
+
+[[check]]
+id = "C5"
+type = "slop"
+scope = "whole"
+required = false
+max_per_100_words = 1.0
+
+[[check]]
+id = "C6"
+type = "word_count"
+scope = "whole"
+required = false
+min = 80
+max = 600
+
+[[check]]
+id = "R1"
+type = "readability"
+scope = "whole"
+required = false
+# de: Wiener Sachtextformel 1; en: Flesch-Kincaid grade level; both a school-grade band
+min = 0
+max = 11

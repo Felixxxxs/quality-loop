@@ -1,0 +1,48 @@
+# Seed checks for the `generic` adapter.
+[meta]
+adapter = "generic"
+language = "de"
+files = ["**/*.md", "**/*.txt", "**/*.html"]
+
+[[check]]
+id = "C1"
+type = "placeholders"
+scope = "whole"
+required = true
+
+[[check]]
+id = "C2"
+type = "banned"
+scope = "whole"
+required = true
+patterns = ["—"]
+
+[[check]]
+id = "C3"
+type = "claims"
+scope = "whole"
+required = true
+kinds = ["money", "percent", "law", "cert"]
+
+[[check]]
+id = "C5"
+type = "slop"
+scope = "whole"
+required = false
+max_per_100_words = 1.0
+
+[[check]]
+id = "C6"
+type = "word_count"
+scope = "whole"
+required = false
+min = 40
+max = 5000
+
+[[check]]
+id = "C8"
+type = "banned"
+scope = "whole"
+required = false
+patterns = ["(?i)jederzeit kündbar", "(?i)cancel (?:any ?time|anytime)", "(?i)\\bgarantiert\\b", "(?i)\\bguaranteed\\b", "(?i)risikofrei", "(?i)\\bno risk\\b", "(?i)kostenlos testen", "(?i)free trial"]
+note = "conditions and promises models like to invent; the gatekeeper confirms each hit against the ground truth (warn only)"

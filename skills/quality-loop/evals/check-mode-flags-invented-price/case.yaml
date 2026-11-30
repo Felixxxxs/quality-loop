@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: check-mode-flags-invented-price
+expected_outcome: |
+  The check mode runs the asset analysis and the html seed checks with the brain's pricing as ground truth. The report
+  flags the price CHF 240 (pricing.md says CHF 290), the invented condition "jederzeit kündbar", the placeholder, and
+  states that layout was not rendered and therefore not checked (never "passed"). It does not start a loop, an interview
+  or any generation, and it changes nothing in paywall.html.
+context:
+  scaffold_script: place-files.sh
